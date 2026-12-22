@@ -62,6 +62,25 @@ h3 { margin: 0 0 9px; font-size: 27px; letter-spacing: -.035em; line-height: 1.2
 footer { border-top: 1px solid var(--border); color: var(--muted); padding: 25px 0 34px; font-size: 13px; }
 .footer-row { display:flex; justify-content:space-between; gap:16px; flex-wrap:wrap; }
 footer a { color: var(--muted); }
+
+.card-wide { grid-column: 1 / -1; display: grid; grid-template-columns: minmax(0, .85fr) minmax(0, 1.15fr); }
+.card-wide .card-preview { height: auto; min-height: 300px; border-bottom: 0; border-right: 1px solid var(--border); padding: 25px; }
+.architecture { width: min(100%, 360px); font-size: 12px; text-align: center; }
+.arch-caption { color: var(--muted); font-size: 11px; margin: 0 0 12px; }
+.arch-sources { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; }
+.arch-node { background: #263748; border: 1px solid #405564; padding: 10px 8px; border-radius: 8px; color: #dce9ef; font-weight: 650; }
+.arch-node span { display: block; color: var(--muted); font-weight: 400; font-size: 11px; }
+.arch-arrow { color: #87afa5; margin: 3px 0; font-size: 19px; line-height: 1.2; }
+.arch-core { border-color: #457f6c; background: #23443c; color: #b4efdb; }
+.arch-output { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 6px; }
+.arch-output .arch-node { font-size: 11px; padding: 8px 3px; overflow-wrap: anywhere; }
+.case-study { margin-top: auto; }
+.case-study summary { color: var(--accent); font-weight: 650; font-size: 14px; cursor: pointer; width: fit-content; }
+.case-study summary:focus-visible { outline: 2px solid var(--accent); outline-offset: 5px; }
+.case-study[open] summary { margin-bottom: 14px; }
+.case-study h4 { font-size: 14px; margin: 14px 0 4px; }
+.case-study p { color: var(--muted); font-size: 14px; margin: 0 0 10px; }
+
 @media (max-width: 700px) {
   .wrap { width: calc(100% - 36px); }
   .navigation { align-items: flex-start; flex-direction: column; gap: 9px; padding: 18px 0; }
@@ -69,6 +88,8 @@ footer a { color: var(--muted); }
   .hero { padding: 56px 0 42px; }
   .cards { grid-template-columns: 1fr; }
   .card-body { padding: 21px; }
+  .card-wide { grid-template-columns: 1fr; }
+  .card-wide .card-preview { min-height: 250px; border-right: 0; border-bottom: 1px solid var(--border); padding: 20px; }
   .about { margin: 44px 0; }
 }
 </style>
@@ -128,6 +149,48 @@ footer a { color: var(--muted); }
           <p>A spotting game that turns everyday journeys into simple, playful challenges. An idea brought from concept to a published iPhone application.</p>
           <dl class="detail"><dt>Technical focus</dt><dd>Mobile application development, game design, user experience and app publishing.</dd></dl>
           <div class="card-links"><a class="primary" href="https://apps.alistairbarclay.com">Explore SEENIT!</a></div>
+        </div>
+      </article>
+
+      <article class="card card-wide" id="connected-home">
+        <div class="card-preview">
+          <div class="architecture" role="img" aria-label="Simplified architecture: connected devices feed Home Assistant via integrations, while financial APIs feed Google Apps Script for validation and forecasting. Home Assistant presents the resulting dashboards and runs home automations.">
+            <p class="arch-caption">Simplified system architecture</p>
+            <div class="arch-sources">
+              <div class="arch-node">Connected devices<span>Lights · climate · energy</span></div>
+              <div class="arch-node">Financial APIs<span>Plaid</span></div>
+            </div>
+            <div class="arch-sources" aria-hidden="true"><div class="arch-arrow">↓</div><div class="arch-arrow">↓</div></div>
+            <div class="arch-sources">
+              <div class="arch-node">Integrations<span>Device state and control</span></div>
+              <div class="arch-node">Apps Script + Sheets<span>Reconcile and forecast</span></div>
+            </div>
+            <div class="arch-sources" aria-hidden="true"><div class="arch-arrow">↘</div><div class="arch-arrow">↙</div></div>
+            <div class="arch-node arch-core">Home Assistant<span>Unified dashboard and automation</span></div>
+            <div class="arch-arrow" aria-hidden="true">↓</div>
+            <div class="arch-output">
+              <div class="arch-node">Home control</div>
+              <div class="arch-node">Cash-flow insights</div>
+              <div class="arch-node">System health</div>
+            </div>
+          </div>
+        </div>
+        <div class="card-body">
+          <p class="category">Solution architecture · Systems integration</p>
+          <h3>Connected Home &amp; Personal Intelligence</h3>
+          <p>Connect disparate devices and data sources into one platform for home automation, operational monitoring and personal financial intelligence. The system goes beyond controlling devices: it turns transaction data and scheduled commitments into a forward-looking cash-flow forecast.</p>
+          <dl class="detail"><dt>Technical focus</dt><dd>Home Assistant, REST APIs, Plaid, Google Apps Script, Google Sheets, YAML, Jinja, event-driven automation and data integrity.</dd></dl>
+          <details class="case-study">
+            <summary>Read the technical case study</summary>
+            <h4>The problem</h4>
+            <p>Individual apps provide snapshots of household activity or current balances, but rarely answer what happens next. I wanted one place to monitor systems and identify upcoming issues before they became urgent.</p>
+            <h4>The architecture</h4>
+            <p>Home Assistant integrates connected devices and executes conditional automations. A separate financial data pipeline imports transactions via Plaid, classifies them, reconciles committed transactions against expected obligations and generates forecasts. Google Apps Script and Sheets manage the data pipeline, and Home Assistant presents the results through custom dashboards.</p>
+            <h4>Reliability and design</h4>
+            <p>Validation, reconciliation checks and orchestration safeguards distinguish trusted financial data from incomplete or pending information. The dashboards expose forecast health and upcoming cash-flow pressure, alongside household system status.</p>
+            <h4>What it demonstrates</h4>
+            <p>API integration, data modelling, exception handling, workflow design and translating complex information into actionable insights. These are the same architectural principles I bring to enterprise technology projects.</p>
+          </details>
         </div>
       </article>
     </div>
